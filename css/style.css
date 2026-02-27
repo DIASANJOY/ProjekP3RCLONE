@@ -1,0 +1,335 @@
+/* P3RE Theme Styles */
+:root {
+    --p3-blue: #00A3FF;
+    --p3-dark: #000B1A;
+    --p3-accent: #FF0000;
+    --p3-white: #FFFFFF;
+    --p3-light-blue: #7DD3FC;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@100;300;900&family=Playfair+Display:ital,wght@1,900&display=swap');
+@import url('map.css');
+
+/* Memento Mori Preloader Animations */
+#p3r-preloader {
+    pointer-events: all;
+    /* Block interactions while loading */
+}
+
+.blue-wave {
+    border-radius: 0 0 50% 50% / 0 0 15% 15%;
+    animation: waveSweep 2.8s cubic-bezier(0.77, 0, 0.175, 1) forwards;
+}
+
+@keyframes waveSweep {
+    0% {
+        top: -150%;
+        height: 150%;
+        border-radius: 0 0 50% 50% / 0 0 30% 30%;
+    }
+
+    40% {
+        top: -10%;
+        border-radius: 0 0 50% 50% / 0 0 10% 10%;
+        height: 140%;
+    }
+
+    60% {
+        top: 0;
+        border-radius: 0;
+        height: 100%;
+    }
+
+    100% {
+        top: 150%;
+        height: 0%;
+        border-radius: 0;
+    }
+}
+
+.memento-text-container {
+    animation: mementoFadeIn 2s cubic-bezier(0.2, 0.8, 0.2, 1) 1.2s forwards;
+}
+
+@keyframes mementoFadeIn {
+    0% {
+        opacity: 0;
+        transform: scale(0.95);
+        filter: blur(8px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1);
+        filter: blur(0);
+    }
+}
+
+body {
+    background-color: var(--p3-dark);
+    color: white;
+    font-family: 'Outfit', sans-serif;
+    overflow-x: hidden;
+}
+
+/* Diagonal Cut Sections */
+.slanted-section {
+    clip-path: polygon(0 5%, 100% 0, 100% 95%, 0 100%);
+    background: linear-gradient(135deg, #001A3D 0%, #000B1A 100%);
+    padding: 100px 0;
+    margin: -50px 0;
+}
+
+.slanted-right {
+    clip-path: polygon(0 0, 100% 0, 90% 100%, 0 100%);
+}
+
+.slanted-left {
+    clip-path: polygon(10% 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.diagonal-right {
+    clip-path: polygon(0 0, 100% 10%, 100% 100%, 0 90%);
+}
+
+/* Glitch Effect */
+.glitch-text {
+    position: relative;
+    font-weight: 900;
+    text-transform: uppercase;
+}
+
+.glitch-text::before {
+    content: attr(data-text);
+    position: absolute;
+    left: -2px;
+    text-shadow: 2px 0 var(--p3-accent);
+    clip: rect(44px, 450px, 56px, 0);
+    animation: glitch-anim 5s infinite linear alternate-reverse;
+}
+
+@keyframes glitch-anim {
+    0% {
+        clip: rect(31px, 9999px, 94px, 0);
+    }
+
+    20% {
+        clip: rect(62px, 9999px, 42px, 0);
+    }
+
+    /* Add more steps for actual glitch effect */
+}
+
+/* Character Cards */
+.char-card {
+    transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.char-card:hover {
+    transform: skew(-5deg) scale(1.05);
+}
+
+/* Navigation */
+nav {
+    background: linear-gradient(to bottom, rgba(0, 11, 26, 0.8), transparent);
+    backdrop-filter: blur(5px);
+    border-bottom: 1px solid rgba(0, 163, 255, 0.1);
+}
+
+.nav-link {
+    font-weight: 300;
+    letter-spacing: 0.2em;
+    font-size: 0.75rem;
+}
+
+.btn-buy {
+    background: var(--p3-blue);
+    clip-path: polygon(10% 0, 100% 0, 90% 100%, 0 100%);
+    font-weight: bold;
+    color: var(--p3-dark);
+}
+
+/* Hero Section Accuracy */
+.hero-title-container {
+    display: none;
+    /* Removed the unwanted text container */
+}
+
+.official-logo-p3 {
+    position: absolute;
+    bottom: 10%;
+    right: 5%;
+    width: 450px;
+    z-index: 21;
+    filter: drop-shadow(0 0 30px rgba(0, 163, 255, 0.4));
+}
+
+.hero-character-render {
+    position: absolute;
+    bottom: -5%;
+    left: -10%;
+    height: 110%;
+    z-index: 10;
+    filter: drop-shadow(0 0 80px rgba(0, 163, 255, 0.2));
+}
+
+.scroll-indicator {
+    position: absolute;
+    bottom: 5%;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.scroll-indicator span {
+    font-size: 0.6rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5em;
+    font-weight: 300;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.scroll-line {
+    width: 1px;
+    height: 60px;
+    background: linear-gradient(to bottom, var(--p3-blue), transparent);
+}
+
+.char-modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    animation: fadeIn 0.3s ease-in;
+}
+
+.char-modal.active {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.char-modal-content {
+    background-color: var(--p3-dark);
+    border: 3px solid var(--p3-blue);
+    padding: 40px;
+    border-radius: 0;
+    max-width: 700px;
+    width: 90%;
+    max-height: 80vh;
+    overflow-y: auto;
+    animation: slideUp 0.4s ease-out;
+    box-shadow: 0 0 50px rgba(0, 163, 255, 0.3);
+}
+
+.char-modal-close {
+    color: var(--p3-blue);
+    float: right;
+    font-size: 2rem;
+    font-weight: bold;
+    cursor: pointer;
+    line-height: 20px;
+}
+
+.char-modal-close:hover {
+    color: var(--p3-accent);
+}
+
+.char-modal-image {
+    width: 100%;
+    height: 350px;
+    object-fit: contain;
+    margin-bottom: 20px;
+    border-bottom: 2px solid var(--p3-blue);
+    padding-bottom: 20px;
+}
+
+.char-modal-name {
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: var(--p3-blue);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin: 15px 0;
+    font-style: italic;
+}
+
+.char-modal-role {
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.7);
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    margin-bottom: 15px;
+    border-left: 3px solid var(--p3-blue);
+    padding-left: 15px;
+}
+
+.char-modal-persona {
+    background-color: rgba(0, 163, 255, 0.1);
+    border-left: 3px solid var(--p3-blue);
+    padding: 15px;
+    margin: 15px 0;
+}
+
+.char-modal-persona-label {
+    font-size: 0.8rem;
+    color: var(--p3-blue);
+    text-transform: uppercase;
+    font-weight: bold;
+    letter-spacing: 0.15em;
+    margin-bottom: 5px;
+}
+
+.char-modal-persona-name {
+    font-size: 1.3rem;
+    font-weight: 900;
+    color: var(--p3-white);
+}
+
+.char-modal-description {
+    color: #cccccc;
+    line-height: 1.8;
+    font-size: 1rem;
+    margin-top: 15px;
+}
+
+.char-image-clickable {
+    cursor: pointer;
+    transition: transform 0.3s ease;
+    filter: drop-shadow(0 0 20px rgba(0, 163, 255, 0.2));
+}
+
+.char-image-clickable:hover {
+    transform: scale(1.02);
+    filter: drop-shadow(0 0 30px rgba(0, 163, 255, 0.4));
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(50px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
